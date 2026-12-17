@@ -1,0 +1,426 @@
+{
+  "dataset": {
+    "total_rows": 150000,
+    "train_rows": 97500,
+    "val_rows": 22500,
+    "test_rows": 30000,
+    "default_rate": 0.06684,
+    "test_default_rate": 0.06683333333333333,
+    "num_features": 31
+  },
+  "woe_scorecard": {
+    "selected_features": [
+      "utilization_delinq_stress",
+      "delinquency_velocity_score",
+      "dpd_90_plus",
+      "dpd_60_89",
+      "dti_utilization_interaction",
+      "delinq_escalation_index",
+      "over_limit_flag",
+      "age_clean",
+      "net_disposable_income",
+      "unsecured_lines_count",
+      "dti_clean",
+      "log_monthly_income",
+      "delinq_sentinel_flag",
+      "dependents_clean",
+      "estimated_monthly_debt_usd"
+    ],
+    "dropped_features": [
+      {
+        "feature": "real_estate_lines",
+        "reason": "Low IV (0.0072 < 0.02)"
+      },
+      {
+        "feature": "secured_to_total_lines_ratio",
+        "reason": "Low IV (0.0076 < 0.02)"
+      },
+      {
+        "feature": "income_missing_flag",
+        "reason": "Low IV (0.0084 < 0.02)"
+      },
+      {
+        "feature": "low_income_flag",
+        "reason": "Low IV (0.0045 < 0.02)"
+      },
+      {
+        "feature": "extreme_util_flag",
+        "reason": "Low IV (0.0038 < 0.02)"
+      },
+      {
+        "feature": "extreme_dti_flag",
+        "reason": "Low IV (0.0000 < 0.02)"
+      },
+      {
+        "feature": "delinq_per_open_line",
+        "reason": "Too correlated with delinquency_velocity_score (|r|=0.949)"
+      },
+      {
+        "feature": "total_delinq_events",
+        "reason": "Too correlated with delinquency_velocity_score (|r|=0.955)"
+      },
+      {
+        "feature": "revolving_utilization_clean",
+        "reason": "Too correlated with utilization_delinq_stress (|r|=0.880)"
+      },
+      {
+        "feature": "severe_delinq_share",
+        "reason": "Too correlated with dpd_90_plus (|r|=1.000)"
+      },
+      {
+        "feature": "dpd_30_59",
+        "reason": "Too correlated with delinquency_velocity_score (|r|=0.756)"
+      },
+      {
+        "feature": "monthly_income_clean",
+        "reason": "Too correlated with net_disposable_income (|r|=0.835)"
+      },
+      {
+        "feature": "open_credit_lines",
+        "reason": "Too correlated with unsecured_lines_count (|r|=0.854)"
+      },
+      {
+        "feature": "unsecured_line_share",
+        "reason": "Too correlated with unsecured_lines_count (|r|=0.778)"
+      },
+      {
+        "feature": "log_monthly_debt",
+        "reason": "Too correlated with estimated_monthly_debt_usd (|r|=1.000)"
+      },
+      {
+        "feature": "income_per_dependent",
+        "reason": "Sign flipped in regression (coef=0.1219)"
+      }
+    ],
+    "val_metrics": {
+      "roc_auc": 0.8588350668617731,
+      "gini": 0.7176701337235463,
+      "pr_auc": 0.35967215934307345,
+      "ks": 0.564003325861461,
+      "ks_cutoff": 0.04379909435042037,
+      "brier": 0.050783647271530716,
+      "ece": 0.0056759152885485975,
+      "mean_pred": 0.06671045202515251,
+      "actual_rate": 0.06684444444444444,
+      "psi": 0.0003844114478693284
+    },
+    "test_metrics": {
+      "roc_auc": 0.8588462136318429,
+      "gini": 0.7176924272636858,
+      "pr_auc": 0.37319955504198643,
+      "ks": 0.563682150223655,
+      "ks_cutoff": 0.05460562704233027,
+      "brier": 0.05012641547104592,
+      "ece": 0.003574939033481921,
+      "mean_pred": 0.06599596656091565,
+      "actual_rate": 0.06683333333333333,
+      "psi": 0.00040681578454506144,
+      "score_psi": 0.0004110901891127301
+    },
+    "best_cutoff": {
+      "pd_cutoff": 0.09999999999999999,
+      "approved_count": 26023.0,
+      "approval_rate": 0.8674333333333333,
+      "expected_bad_rate": 0.029418672388941393,
+      "observed_bad_rate": 0.03001191253890789,
+      "expected_loss_aed": 2679467.390520977,
+      "expected_revenue_aed": 10734411.102579596,
+      "expected_profit_aed": 7144138.712058619,
+      "realized_loss_aed": 2733500.0,
+      "realized_revenue_aed": 10727850.000000002,
+      "realized_profit_aed": 7083545.000000002
+    }
+  },
+  "xgb_challenger": {
+    "best_scale_pos_weight": 3.74,
+    "best_trees": 252,
+    "calibration_method": "isotonic",
+    "cv_trials": [
+      {
+        "scale_pos_weight": 1.0,
+        "roc_auc": 0.8640445531838163,
+        "pr_auc": 0.40035002129751474,
+        "trees": 292
+      },
+      {
+        "scale_pos_weight": 3.74,
+        "roc_auc": 0.8639289910057458,
+        "pr_auc": 0.4017254661431358,
+        "trees": 252
+      },
+      {
+        "scale_pos_weight": 13.96,
+        "roc_auc": 0.8629961511998127,
+        "pr_auc": 0.39528046678589007,
+        "trees": 297
+      }
+    ],
+    "val_metrics": {
+      "roc_auc": 0.8655278468695152,
+      "gini": 0.7310556937390305,
+      "pr_auc": 0.3839213913986984,
+      "ks": 0.5689829977746521,
+      "ks_cutoff": 0.0594059405940594,
+      "brier": 0.04929627614530853,
+      "ece": 0.005133316956141691,
+      "mean_pred": 0.06700507767912942,
+      "actual_rate": 0.06684444444444444,
+      "psi": 0.003616103225250693
+    },
+    "test_raw_metrics": {
+      "roc_auc": 0.8698067921818956,
+      "gini": 0.7396135843637912,
+      "pr_auc": 0.40297132301017596,
+      "ks": 0.5840616355164955,
+      "ks_cutoff": 0.23390208184719086,
+      "brier": 0.06436469587364557,
+      "ece": 0.09193834097720681,
+      "mean_pred": 0.15877167431054015,
+      "actual_rate": 0.06683333333333333
+    },
+    "test_metrics": {
+      "roc_auc": 0.8692230042860343,
+      "gini": 0.7384460085720685,
+      "pr_auc": 0.3927620575892687,
+      "ks": 0.583320854855182,
+      "ks_cutoff": 0.08469055374592833,
+      "brier": 0.04874418462076705,
+      "ece": 0.0021627052530827657,
+      "mean_pred": 0.06720774458711563,
+      "actual_rate": 0.06683333333333333,
+      "psi": 0.003477508418369965
+    },
+    "best_cutoff": {
+      "pd_cutoff": 0.09999999999999999,
+      "approved_count": 25016.0,
+      "approval_rate": 0.8338666666666666,
+      "expected_bad_rate": 0.02510127987302419,
+      "observed_bad_rate": 0.024744163735209466,
+      "expected_loss_aed": 2197767.6605625055,
+      "expected_revenue_aed": 10364928.212645981,
+      "expected_profit_aed": 7291600.5520834755,
+      "realized_loss_aed": 2166500.0,
+      "realized_revenue_aed": 10368725.000000002,
+      "realized_profit_aed": 7326665.000000002
+    }
+  },
+  "iso_approval_at_woe_opt": {
+    "approval_rate": 0.8674333333333333,
+    "approved_volume": 26023,
+    "baseline": {
+      "approved_count": 26023,
+      "approval_rate": 0.8674333333333333,
+      "implied_cutoff": 0.09993647468058713,
+      "expected_bad_rate": 0.029418672388941396,
+      "observed_bad_rate": 0.03001191253890789,
+      "expected_loss_aed": 2679467.3905209764,
+      "realized_loss_aed": 2733500.0,
+      "expected_profit_aed": 7144138.7120586205,
+      "realized_profit_aed": 7083545.000000002
+    },
+    "challenger": {
+      "approved_count": 26023,
+      "approval_rate": 0.8674333333333333,
+      "implied_cutoff": 0.13315460232350312,
+      "expected_bad_rate": 0.028539891902253554,
+      "observed_bad_rate": 0.02828267302002075,
+      "expected_loss_aed": 2599427.6244032043,
+      "realized_loss_aed": 2576000.0,
+      "expected_profit_aed": 7233897.592633549,
+      "realized_profit_aed": 7260170.000000002
+    },
+    "expected_loss_reduction_pct": 2.9871520885428553,
+    "realized_loss_reduction_pct": 5.761843790012804,
+    "realized_loss_savings_aed": 157500.0,
+    "realized_profit_lift_aed": 176625.0
+  },
+  "iso_approval_grid": [
+    {
+      "approval_rate": 0.7,
+      "approved_volume": 21000,
+      "baseline": {
+        "approved_count": 21000,
+        "approval_rate": 0.7,
+        "implied_cutoff": 0.044903588998795485,
+        "expected_bad_rate": 0.021128622959480745,
+        "observed_bad_rate": 0.017238095238095236,
+        "expected_loss_aed": 1552953.787521835,
+        "realized_loss_aed": 1267000.0,
+        "expected_profit_aed": 6448473.252564799,
+        "realized_profit_aed": 6769150.000000002
+      },
+      "challenger": {
+        "approved_count": 21000,
+        "approval_rate": 0.7,
+        "implied_cutoff": 0.04906542056074767,
+        "expected_bad_rate": 0.016001100097692303,
+        "observed_bad_rate": 0.015523809523809523,
+        "expected_loss_aed": 1176080.8571803845,
+        "realized_loss_aed": 1141000.0,
+        "expected_profit_aed": 6871109.324447712,
+        "realized_profit_aed": 6910450.000000002
+      },
+      "expected_loss_reduction_pct": 24.26813556009641,
+      "realized_loss_reduction_pct": 9.94475138121547,
+      "realized_loss_savings_aed": 126000.0,
+      "realized_profit_lift_aed": 141300.0
+    },
+    {
+      "approval_rate": 0.75,
+      "approved_volume": 22500,
+      "baseline": {
+        "approved_count": 22500,
+        "approval_rate": 0.75,
+        "implied_cutoff": 0.05334632991918979,
+        "expected_bad_rate": 0.022977769031374395,
+        "observed_bad_rate": 0.020177777777777777,
+        "expected_loss_aed": 1809499.3112207334,
+        "realized_loss_aed": 1589000.0,
+        "expected_profit_aed": 6745775.77241675,
+        "realized_profit_aed": 6993050.000000002
+      },
+      "challenger": {
+        "approved_count": 22500,
+        "approval_rate": 0.75,
+        "implied_cutoff": 0.06494464944649446,
+        "expected_bad_rate": 0.018713326721273578,
+        "observed_bad_rate": 0.018755555555555557,
+        "expected_loss_aed": 1473674.4793002943,
+        "realized_loss_aed": 1477000.0,
+        "expected_profit_aed": 7122379.333927527,
+        "realized_profit_aed": 7118650.000000002
+      },
+      "expected_loss_reduction_pct": 18.558991972971977,
+      "realized_loss_reduction_pct": 7.048458149779735,
+      "realized_loss_savings_aed": 112000.0,
+      "realized_profit_lift_aed": 125600.0
+    },
+    {
+      "approval_rate": 0.8,
+      "approved_volume": 24000,
+      "baseline": {
+        "approved_count": 24000,
+        "approval_rate": 0.8,
+        "implied_cutoff": 0.06486624282279824,
+        "expected_bad_rate": 0.025224682714771803,
+        "observed_bad_rate": 0.02375,
+        "expected_loss_aed": 2118873.3480408313,
+        "realized_loss_aed": 1995000.0,
+        "expected_profit_aed": 6983834.888268496,
+        "realized_profit_aed": 7122750.000000002
+      },
+      "challenger": {
+        "approved_count": 24000,
+        "approval_rate": 0.8,
+        "implied_cutoff": 0.08690012970168612,
+        "expected_bad_rate": 0.0223606261657724,
+        "observed_bad_rate": 0.021625,
+        "expected_loss_aed": 1878292.5979248818,
+        "realized_loss_aed": 1816500.0,
+        "expected_profit_aed": 7253629.0151842395,
+        "realized_profit_aed": 7322925.000000002
+      },
+      "expected_loss_reduction_pct": 11.354182652700645,
+      "realized_loss_reduction_pct": 8.947368421052632,
+      "realized_loss_savings_aed": 178500.0,
+      "realized_profit_lift_aed": 200175.0
+    },
+    {
+      "approval_rate": 0.85,
+      "approved_volume": 25500,
+      "baseline": {
+        "approved_count": 25500,
+        "approval_rate": 0.85,
+        "implied_cutoff": 0.08616811403810369,
+        "expected_bad_rate": 0.02812157611071835,
+        "observed_bad_rate": 0.02807843137254902,
+        "expected_loss_aed": 2509850.667881612,
+        "realized_loss_aed": 2506000.0,
+        "expected_profit_aed": 7130381.7510184795,
+        "realized_profit_aed": 7134700.000000002
+      },
+      "challenger": {
+        "approved_count": 25500,
+        "approval_rate": 0.85,
+        "implied_cutoff": 0.11382878645343368,
+        "expected_bad_rate": 0.026610802524079373,
+        "observed_bad_rate": 0.026392156862745098,
+        "expected_loss_aed": 2375014.1252740836,
+        "realized_loss_aed": 2355500.0,
+        "expected_profit_aed": 7281591.302371209,
+        "realized_profit_aed": 7303475.000000002
+      },
+      "expected_loss_reduction_pct": 5.372293432952911,
+      "realized_loss_reduction_pct": 6.005586592178771,
+      "realized_loss_savings_aed": 150500.0,
+      "realized_profit_lift_aed": 168775.0
+    },
+    {
+      "approval_rate": 0.9,
+      "approved_volume": 27000,
+      "baseline": {
+        "approved_count": 27000,
+        "approval_rate": 0.9,
+        "implied_cutoff": 0.13952461619838794,
+        "expected_bad_rate": 0.03259870427470203,
+        "observed_bad_rate": 0.033777777777777775,
+        "expected_loss_aed": 3080577.5539593413,
+        "realized_loss_aed": 3192000.0,
+        "expected_profit_aed": 7075352.314488454,
+        "realized_profit_aed": 6950400.000000002
+      },
+      "challenger": {
+        "approved_count": 27000,
+        "approval_rate": 0.9,
+        "implied_cutoff": 0.1872791519434629,
+        "expected_bad_rate": 0.03301642102385991,
+        "observed_bad_rate": 0.03303703703703704,
+        "expected_loss_aed": 3120051.786754761,
+        "realized_loss_aed": 3122000.0,
+        "expected_profit_aed": 7031084.781996446,
+        "realized_profit_aed": 7028900.000000002
+      },
+      "expected_loss_reduction_pct": -1.28139065172,
+      "realized_loss_reduction_pct": 2.192982456140351,
+      "realized_loss_savings_aed": 70000.0,
+      "realized_profit_lift_aed": 78500.0
+    }
+  ],
+  "age_parity_audit": [
+    {
+      "age_band": "18-29",
+      "count": 1738,
+      "approval_rate": 0.6749136939010357,
+      "mean_pred_pd": 0.11871863622082927,
+      "actual_default_rate": 0.13060989643268126
+    },
+    {
+      "age_band": "30-44",
+      "count": 7820,
+      "approval_rate": 0.7526854219948849,
+      "mean_pred_pd": 0.09589364490076006,
+      "actual_default_rate": 0.09872122762148337
+    },
+    {
+      "age_band": "45-59",
+      "count": 10747,
+      "approval_rate": 0.8232995254489625,
+      "mean_pred_pd": 0.07110617828123014,
+      "actual_default_rate": 0.06746068670326603
+    },
+    {
+      "age_band": "60+",
+      "count": 9693,
+      "approval_rate": 0.9395440008253378,
+      "mean_pred_pd": 0.030518882944689393,
+      "actual_default_rate": 0.028989992778293613
+    },
+    {
+      "age_band": "Unknown",
+      "count": 2,
+      "approval_rate": 1.0,
+      "mean_pred_pd": 0.006707183234674487,
+      "actual_default_rate": 0.0
+    }
+  ]
+}
