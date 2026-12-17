@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "dropped_leaky_cols": [
+      "card1_txn_count",
+      "card1_avg_amt",
+      "card1_historical_fraud_rate",
+      "email_txn_count",
+      "email_historical_fraud_rate",
+      "is_high_risk_product",
+      "amt_vs_card_avg_ratio"
+    ],
+    "total_txns": 590540,
+    "train_txns": 413378,
+    "val_txns": 88581,
+    "test_txns": 88581,
+    "train_fraud_rate": 0.03516878014795175,
+    "test_fraud_rate": 0.03480430340592226,
+    "num_features": 79
+  },
+  "model": {
+    "scale_pos_weight": 5.34,
+    "best_trees": 778,
+    "block_threshold": 0.38248851895332336,
+    "otp_threshold": 0.16638657450675964
+  },
+  "test_metrics": {
+    "roc_auc": 0.9054999053948617,
+    "gini": 0.8109998107897234,
+    "pr_auc": 0.5036608440038979,
+    "brier": 0.02304064083899506,
+    "ece": 0.0034672313417349254,
+    "psi": 0.008749826896544513,
+    "at_05pct_fpr": {
+      "target_fpr": 0.005,
+      "actual_fpr": 0.004924091791620857,
+      "threshold": 0.4931507110595703,
+      "recall": 0.3626337982484593,
+      "precision": 0.7264457439896036
+    },
+    "at_10pct_fpr": {
+      "target_fpr": 0.01,
+      "actual_fpr": 0.006783784416009731,
+      "threshold": 0.38248851895332336,
+      "recall": 0.39020434641582874,
+      "precision": 0.6747055524397083
+    },
+    "at_20pct_fpr": {
+      "target_fpr": 0.02,
+      "actual_fpr": 0.018795761304357998,
+      "threshold": 0.230508491396904,
+      "recall": 0.4865390853065196,
+      "precision": 0.482780817508851
+    },
+    "total_fraud_usd": 469608.52099999995,
+    "caught_fraud_usd": 218444.62,
+    "dollar_capture_rate": 0.4651632375299255
+  }
+}
