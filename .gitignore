@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+data/raw/
+data/processed/
+data/*.db
+models/
+.mpl_cache/
+.openml_cache/
